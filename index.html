@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UI Kodlar 1000+ — fazliddinprog</title>
+  <style>
+    :root {
+      --primary: #712cf9;
+      --primary-hover: #6528e0;
+      --bg: #ffffff;
+      --bg-soft: #f6f7fb;
+      --surface: #ffffff;
+      --text: #18181b;
+      --muted: #64748b;
+      --border: #e5e7eb;
+      --code-bg: #0f172a;
+      --code-text: #e2e8f0;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      --radius: 14px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0f1117;
+      --bg-soft: #161922;
+      --surface: #1b1f2a;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --border: #2a2f3d;
+      --code-bg: #090b10;
+      --code-text: #e5e7eb;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* ===== PRELOADER ===== */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+    #preloader.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+    .loader-logo {
+      width: 78px; height: 78px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #712cf9, #a855f7, #3b82f6);
+      display: grid; place-items: center;
+      box-shadow: 0 18px 40px rgba(113, 44, 249, 0.35);
+      animation: pulseLogo 1.4s ease-in-out infinite;
+    }
+    @keyframes pulseLogo {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+    .loader-title { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
+    .loader-bar-wrap {
+      width: 240px; height: 8px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .loader-bar {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, #712cf9, #06b6d4);
+      border-radius: 999px;
+      transition: width 0.12s linear;
+    }
+    .loader-sub { font-size: 13px; color: var(--muted); }
+
+    /* ===== NAVBAR ===== */
+    .navbar {
+      position: sticky; top: 0; z-index: 100;
+      backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1320px; margin: 0 auto;
+      padding: 12px 20px;
+      display: flex; align-items: center; gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none; color: var(--text);
+      font-weight: 800; font-size: 18px;
+    }
+    .brand-icon {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, #712cf9, #9333ea);
+      display: grid; place-items: center; color: #fff;
+    }
+    .search-wrap {
+      flex: 1; min-width: 220px; max-width: 480px;
+      position: relative;
+    }
+    .search-wrap input {
+      width: 100%; padding: 10px 76px 10px 14px;
+      border-radius: 10px; border: 1px solid var(--border);
+      background: var(--bg-soft); color: var(--text);
+      font-size: 14px; outline: none;
+    }
+    .search-wrap input:focus { border-color: var(--primary); }
+    .kbd {
+      position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+      font-size: 11px; color: var(--muted);
+      border: 1px solid var(--border); padding: 2px 6px; border-radius: 6px;
+      background: var(--surface);
+    }
+    .nav-actions {
+      margin-left: auto; display: flex; align-items: center; gap: 10px;
+    }
+    .count-badge {
+      padding: 6px 12px; border-radius: 999px;
+      background: rgba(113, 44, 249, 0.12);
+      color: var(--primary); font-size: 12px; font-weight: 700;
+    }
+    .theme-btn {
+      width: 38px; height: 38px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface);
+      color: var(--text); cursor: pointer; font-size: 16px;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      background:
+        radial-gradient(circle at 15% 15%, rgba(113, 44, 249, 0.14), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(14, 165, 233, 0.12), transparent 35%),
+        var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding: 36px 20px 28px;
+      text-align: center;
+    }
+    .hero-pill {
+      display: inline-block; padding: 5px 14px; border-radius: 999px;
+      background: rgba(113, 44, 249, 0.12); color: var(--primary);
+      font-size: 12px; font-weight: 700; margin-bottom: 12px;
+    }
+    .hero h1 {
+      font-size: clamp(28px, 4.5vw, 44px);
+      font-weight: 900; letter-spacing: -0.03em; margin-bottom: 10px;
+    }
+    .hero p {
+      color: var(--muted); max-width: 680px; margin: 0 auto; font-size: 15px;
+    }
+
+    /* ===== CATEGORIES ===== */
+    .cats-bar {
+      max-width: 1320px; margin: 0 auto;
+      padding: 18px 20px 6px;
+      display: flex; gap: 8px; overflow-x: auto;
+      scrollbar-width: thin;
+    }
+    .cat-btn {
+      white-space: nowrap; padding: 8px 14px;
+      border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text);
+      font-size: 13px; font-weight: 600; cursor: pointer;
+      transition: 0.15s ease;
+    }
+    .cat-btn:hover { border-color: var(--primary); }
+    .cat-btn.active {
+      background: var(--primary); border-color: var(--primary); color: #fff;
+    }
+
+    /* ===== GRID ===== */
+    .main {
+      max-width: 1320px; margin: 0 auto; padding: 16px 20px 48px;
+    }
+    .meta-row {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 14px; font-size: 13px; color: var(--muted);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .item-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex; flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+    .item-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(113, 44, 249, 0.55);
+      box-shadow: var(--shadow);
+    }
+    .preview-box {
+      min-height: 118px; padding: 16px;
+      background: var(--bg-soft);
+      display: flex; align-items: center; justify-content: center;
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .item-body {
+      padding: 12px 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .item-title { font-size: 13px; font-weight: 700; }
+    .item-cat { font-size: 11px; color: var(--muted); }
+    .code-btn {
+      padding: 6px 10px; border-radius: 8px;
+      border: 1px solid var(--border); background: transparent;
+      color: var(--primary); font-size: 12px; font-weight: 700;
+      cursor: pointer; white-space: nowrap;
+    }
+    .code-btn:hover { background: rgba(113, 44, 249, 0.1); }
+
+    .load-more-wrap {
+      display: flex; justify-content: center; gap: 12px; margin-top: 28px;
+      flex-wrap: wrap;
+    }
+    .btn-main {
+      padding: 11px 22px; border-radius: 10px; border: none;
+      background: var(--primary); color: #fff; font-weight: 700;
+      cursor: pointer; font-size: 14px;
+    }
+    .btn-main:hover { background: var(--primary-hover); }
+    .btn-outline-main {
+      padding: 11px 22px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface);
+      color: var(--text); font-weight: 700; cursor: pointer; font-size: 14px;
+    }
+
+    /* ===== DRAWER ===== */
+    .drawer-backdrop {
+      position: fixed; inset: 0; z-index: 500;
+      background: rgba(0, 0, 0, 0.52);
+      opacity: 0; visibility: hidden; transition: 0.25s ease;
+    }
+    .drawer-backdrop.open { opacity: 1; visibility: visible; }
+    .drawer {
+      position: fixed; top: 0; right: 0; bottom: 0; z-index: 510;
+      width: min(620px, 100%);
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      transform: translateX(100%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex; flex-direction: column;
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-head {
+      padding: 16px 20px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .drawer-close {
+      width: 34px; height: 34px; border-radius: 8px;
+      border: 1px solid var(--border); background: transparent;
+      color: var(--text); cursor: pointer; font-size: 18px;
+    }
+    .drawer-preview {
+      padding: 24px; background: var(--bg-soft);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      min-height: 150px;
+    }
+    .code-tabs {
+      display: flex; align-items: center; gap: 6px;
+      padding: 10px 16px; border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      padding: 6px 12px; border-radius: 8px; border: 1px solid transparent;
+      background: transparent; color: var(--muted);
+      font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .tab-btn.active {
+      background: rgba(113, 44, 249, 0.14); color: var(--primary);
+    }
+    .copy-btn {
+      margin-left: auto; padding: 6px 12px; border-radius: 8px;
+      border: none; background: var(--primary); color: #fff;
+      font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .code-area {
+      flex: 1; overflow: auto;
+      background: var(--code-bg); color: var(--code-text);
+      padding: 16px; font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 12.5px; line-height: 1.6; white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* ===== TOAST ===== */
+    #toast {
+      position: fixed; bottom: 22px; right: 22px; z-index: 900;
+      padding: 10px 16px; border-radius: 10px;
+      background: #111827; color: #fff; font-size: 13px; font-weight: 700;
+      transform: translateY(20px); opacity: 0; pointer-events: none;
+      transition: 0.25s ease;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    }
+    #toast.show { transform: translateY(0); opacity: 1; }
+
+    /* ===== FOOTER ===== */
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--bg-soft);
+      padding: 28px 20px;
+    }
+    .footer-inner {
+      max-width: 1320px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 14px; font-size: 14px;
+    }
+    .footer-links { display: flex; gap: 16px; flex-wrap: wrap; }
+    .footer-links a {
+      color: var(--primary); text-decoration: none; font-weight: 700;
+    }
+    .footer-links a:hover { text-decoration: underline; }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes bounceDot {
+      0%, 80%, 100% { transform: scale(0.5); opacity: 0.5; }
+      40% { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PRELOADER -->
+  <div id="preloader">
+    <div class="loader-logo">
+      <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="16 18 22 12 16 6"></polyline>
+        <polyline points="8 6 2 12 8 18"></polyline>
+      </svg>
+    </div>
+    <div class="loader-title">UI Kodlar</div>
+    <div class="loader-bar-wrap"><div class="loader-bar" id="loaderBar"></div></div>
+    <div class="loader-sub" id="loaderText">1000+ komponent yuklanmoqda... 0%</div>
+  </div>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="16 18 22 12 16 6"></polyline>
+            <polyline points="8 6 2 12 8 18"></polyline>
+          </svg>
+        </span>
+        UI Kodlar
+      </a>
+
+      <div class="search-wrap">
+        <input id="searchInput" type="text" placeholder="1000+ elementdan qidirish..." />
+        <span class="kbd">Ctrl + K</span>
+      </div>
+
+      <div class="nav-actions">
+        <span class="count-badge" id="totalBadge">Jami: 0</span>
+        <button class="theme-btn" id="themeToggle" title="Yorug' / Qorong'i rejim">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <span class="hero-pill">v2.0 · 1000+ tayyor UI komponent</span>
+    <h1>Istalgan UI elementni bosing va kodini oling</h1>
+    <p>Tugmalar, Navbar, Slayd, Card, Formalar, Alert, Badge, Loader, Progress Bar, Avatar, Navigatsiya va Interaktiv elementlarning barchasi alohida HTML, CSS va JS kodlari bilan.</p>
+  </section>
+
+  <!-- CATEGORIES -->
+  <div class="cats-bar" id="catsBar"></div>
+
+  <!-- MAIN -->
+  <main class="main">
+    <div class="meta-row">
+      <span id="showingInfo">Ko‘rsatilmoqda: 0 ta element</span>
+      <span>Kod olish uchun istalgan kartochkani bosing</span>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="load-more-wrap">
+      <button class="btn-main" id="loadMoreBtn">Yana yuklash (36 ta)</button>
+      <button class="btn-outline-main" id="showAllBtn">Barchasini ko‘rsatish</button>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div><strong>UI Kodlar 1000+</strong> — Yaratuvchi: <strong>fazliddinprog</strong></div>
+      <div class="footer-links">
+        <a href="https://github.com/fazliddinprog" target="_blank" rel="noopener">GitHub: fazliddinprog</a>
+        <a href="https://t.me/vvebuzb" target="_blank" rel="noopener">Telegram: @vvebuzb</a>
+        <a href="mailto:fazliddinprog@gmail.com">fazliddinprog@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- DRAWER -->
+  <div class="drawer-backdrop" id="backdrop"></div>
+  <aside class="drawer" id="drawer">
+    <div class="drawer-head">
+      <div>
+        <div id="dTitle" style="font-weight:800;font-size:16px;">Element</div>
+        <div id="dCat" style="font-size:12px;color:var(--muted);">Kategoriya</div>
+      </div>
+      <button class="drawer-close" id="closeDrawer">×</button>
+    </div>
+    <div class="drawer-preview" id="dPreview"></div>
+    <div class="code-tabs">
+      <button class="tab-btn active" data-tab="html">HTML</button>
+      <button class="tab-btn" data-tab="css">CSS</button>
+      <button class="tab-btn" data-tab="js">JS</button>
+      <button class="tab-btn" data-tab="all">Barchasi (1 fayl)</button>
+      <button class="copy-btn" id="copyCodeBtn">Nusxalash</button>
+    </div>
+    <pre class="code-area" id="codeArea"></pre>
+  </aside>
+
+  <div id="toast">Nusxalandi!</div>
+
+  <script>
+    // ===== PRELOADER =====
+    (function () {
+      const bar = document.getElementById('loaderBar');
+      const txt = document.getElementById('loaderText');
+      const pre = document.getElementById('preloader');
+      let p = 0;
+      const t = setInterval(() => {
+        p += Math.floor(Math.random() * 18) + 10;
+        if (p >= 100) {
+          p = 100;
+          bar.style.width = '100%';
+          txt.textContent = 'Tayyor! 100%';
+          clearInterval(t);
+          setTimeout(() => pre.classList.add('hide'), 260);
+        } else {
+          bar.style.width = p + '%';
+          txt.textContent = `1000+ komponent yuklanmoqda... ${p}%`;
+        }
+      }, 95);
+    })();
+
+    // ===== THEME =====
+    const htmlEl = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    const savedTheme = localStorage.getItem('ui_theme') || 'light';
+    htmlEl.setAttribute('data-theme', savedTheme);
+    themeToggle.textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+    themeToggle.onclick = () => {
+      const next = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      htmlEl.setAttribute('data-theme', next);
+      localStorage.setItem('ui_theme', next);
+      themeToggle.textContent = next === 'dark' ? '☀️' : '🌙';
+    };
+
+    // ===== GENERATOR DATA (1060+ COMPONENTS) =====
+    const colors = [
+      { n: 'Binafsha', h: '#712cf9', h2: '#a855f7' },
+      { n: 'Indigo', h: '#6610f2', h2: '#3b82f6' },
+      { n: 'Ko‘k', h: '#0d6efd', h2: '#06b6d4' },
+      { n: 'Moviy', h: '#0891b2', h2: '#22d3ee' },
+      { n: 'Zumrad', h: '#0d9488', h2: '#2dd4bf' },
+      { n: 'Yashil', h: '#16a34a', h2: '#4ade80' },
+      { n: 'Emerald', h: '#10b981', h2: '#06b6d4' },
+      { n: 'Sariq', h: '#d97706', h2: '#fbbf24' },
+      { n: 'Apelsin', h: '#ea580c', h2: '#fb923c' },
+      { n: 'Qizil', h: '#dc2626', h2: '#f43f5e' },
+      { n: 'Pushti', h: '#db2777', h2: '#ec4899' },
+      { n: 'Kulrang', h: '#475569', h2: '#1e293b' }
+    ];
+
+    const btnStyles = ['Solid', 'Outline', 'Soft', 'Gradient', 'Glass', 'Neon', '3D', 'Pill', 'Dark', 'Minimal'];
+    const items = [];
+    let idCounter = 1;
+
+    function addItem(title, cat, html, css, js = '// Bu element uchun qo‘shimcha JS shart emas') {
+      items.push({ id: idCounter++, title, cat, html, css, js });
+    }
+
+    // 1. Tugmalar (240 ta)
+    colors.forEach((c) => {
+      btnStyles.forEach((st) => {
+        ['Oddiy', 'Ikonali'].forEach((v) => {
+          const cls = `btn-${c.n.toLowerCase()}-${st.toLowerCase()}-${v === 'Ikonali' ? 'ico' : 'std'}`;
+          let styleCss = `background:${c.h};color:#fff;border:none;border-radius:10px;`;
+          if (st === 'Outline') styleCss = `background:transparent;color:${c.h};border:2px solid ${c.h};border-radius:10px;`;
+          if (st === 'Soft') styleCss = `background:${c.h}20;color:${c.h};border:1px solid ${c.h}44;border-radius:10px;`;
+          if (st === 'Gradient') styleCss = `background:linear-gradient(135deg,${c.h},${c.h2});color:#fff;border:none;border-radius:10px;`;
+          if (st === 'Glass') styleCss = `background:${c.h}33;backdrop-filter:blur(8px);color:#fff;border:1px solid ${c.h}66;border-radius:10px;`;
+          if (st === 'Neon') styleCss = `background:${c.h};color:#fff;border:none;border-radius:10px;box-shadow:0 0 18px ${c.h}aa;`;
+          if (st === '3D') styleCss = `background:${c.h};color:#fff;border:none;border-radius:10px;box-shadow:0 5px 0 ${c.h2};`;
+          if (st === 'Pill') styleCss = `background:${c.h};color:#fff;border:none;border-radius:999px;`;
+          if (st === 'Dark') styleCss = `background:#111827;color:${c.h};border:1px solid ${c.h};border-radius:10px;`;
+          if (st === 'Minimal') styleCss = `background:transparent;color:${c.h};border:none;border-radius:8px;`;
+
+          const label = v === 'Ikonali' ? `⚡ ${st} Tugma` : `${c.n} ${st}`;
+          const html = `<button class="${cls}">${label}</button>`;
+          const css = `.${cls} {\n  padding: 10px 20px;\n  font-weight: 700;\n  font-size: 14px;\n  cursor: pointer;\n  transition: 0.2s;\n  ${styleCss}\n}\n.${cls}:hover { opacity: 0.9; transform: translateY(-1px); }`;
+          addItem(`${c.n} ${st} (${v})`, 'Tugmalar', html, css);
+        });
+      });
+    });
+
+    // 2. Badge & Chip (160 ta)
+    const badgeTypes = ['Solid', 'Soft', 'Outline', 'Gradient', 'Dot', 'Pill', 'Dark', 'Square'];
+    colors.forEach((c) => {
+      badgeTypes.forEach((bt) => {
+        for (let k = 1; k <= 2; k++) {
+          if (items.filter(x => x.cat === 'Badge & Chip').length >= 160) return;
+          const label = k === 1 ? `${c.n} ${bt}` : `Yangi · ${c.n}`;
+          const radius = bt === 'Square' ? '4px' : '999px';
+          const bg = bt === 'Outline' ? 'transparent' : bt === 'Soft' ? `${c.h}22` : bt === 'Gradient' ? `linear-gradient(90deg,${c.h},${c.h2})` : bt === 'Dark' ? '#111827' : c.h;
+          const color = bt === 'Outline' || bt === 'Soft' ? c.h : '#fff';
+          const border = bt === 'Outline' || bt === 'Dark' ? `1px solid ${c.h}` : 'none';
+          const dot = bt === 'Dot' ? `<span style="width:7px;height:7px;border-radius:50%;background:#fff;display:inline-block;"></span>` : '';
+          const html = `<span style="display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:${radius};background:${bg};color:${color};border:${border};font-size:12px;font-weight:700;">${dot}${label}</span>`;
+          const css = `.badge-custom { display:inline-flex; align-items:center; gap:6px; padding:5px 12px; border-radius:${radius}; background:${bg}; color:${color}; border:${border}; font-size:12px; font-weight:700; }`;
+          addItem(`${bt} Badge — ${c.n} #${k}`, 'Badge & Chip', html, css);
+        }
+      });
+    });
+
+    // 3. Alert & Banner (120 ta)
+    const alertStyles = ['Chap chiziqli', 'Soft fonli', 'Outline', 'Gradient', 'Dark', 'Yumaloq', 'Tugmali', 'Iconli', 'Banner', 'Compact'];
+    colors.forEach((c) => {
+      alertStyles.forEach((st) => {
+        const html = `<div style="width:100%;padding:10px 14px;border-radius:10px;border-left:4px solid ${c.h};background:${st === 'Gradient' ? `linear-gradient(90deg,${c.h},${c.h2})` : st === 'Dark' ? '#111827' : `${c.h}18`};color:${st === 'Gradient' || st === 'Dark' ? '#fff' : c.h};font-size:12.5px;font-weight:600;display:flex;justify-content:space-between;align-items:center;"><span>ℹ ${c.n} ${st} bildirishnoma</span>${st === 'Tugmali' ? `<button style="background:${c.h};color:#fff;border:none;border-radius:6px;padding:3px 8px;font-size:11px;">OK</button>` : ''}</div>`;
+        const css = `.alert-box { padding:12px 16px; border-radius:10px; border-left:4px solid ${c.h}; background:${c.h}18; color:${c.h}; font-weight:600; }`;
+        addItem(`${c.n} ${st} Alert`, 'Alert & Banner', html, css);
+      });
+    });
+
+    // 4. Card (120 ta)
+    const cardTypes = ['Oddiy', 'KPI Statistika', 'Profil', 'Pricing', 'Gradient Header', 'Glass', 'Mahsulot', 'Minimal', 'Dark', 'Outline'];
+    colors.forEach((c) => {
+      cardTypes.forEach((ct) => {
+        const html = `<div style="width:100%;max-width:220px;padding:14px;border-radius:12px;border:1px solid ${c.h}44;background:${ct === 'Dark' ? '#111827' : ct === 'Gradient Header' ? `linear-gradient(135deg,${c.h}22,transparent)` : 'var(--surface)'};color:${ct === 'Dark' ? '#fff' : 'var(--text)'};box-shadow:0 4px 12px rgba(0,0,0,0.06);"><div style="font-size:11px;color:${c.h};font-weight:800;margin-bottom:4px;">${ct.toUpperCase()}</div><div style="font-size:14px;font-weight:800;">${c.n} ${ct === 'KPI Statistika' ? '— 98.4%' : 'Card'}</div><div style="font-size:11px;opacity:0.75;margin-top:4px;">Tayyor moslashuvchan blok</div></div>`;
+        const css = `.card-ui { max-width:260px; padding:16px; border-radius:12px; border:1px solid ${c.h}44; box-shadow:0 4px 12px rgba(0,0,0,0.06); }`;
+        addItem(`${c.n} ${ct} Card`, 'Card', html, css);
+      });
+    });
+
+    // 5. Formalar & Input (120 ta)
+    const inputTypes = ['Oddiy Input', 'Search Input', 'Password', 'Floating', 'Rounded', 'Underlined', 'Textarea', 'Range Slider', 'Switch', 'Checkbox'];
+    colors.forEach((c) => {
+      inputTypes.forEach((it) => {
+        let html = `<input type="${it === 'Password' ? 'password' : it === 'Search Input' ? 'search' : 'text'}" placeholder="${c.n} ${it}..." style="width:100%;padding:8px 12px;border-radius:${it === 'Rounded' ? '999px' : '8px'};border:1.5px solid ${c.h};background:transparent;color:var(--text);font-size:12px;outline:none;">`;
+        if (it === 'Range Slider') html = `<input type="range" value="60" style="width:100%;accent-color:${c.h};">`;
+        if (it === 'Switch') html = `<label style="display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;cursor:pointer;"><input type="checkbox" checked style="accent-color:${c.h};width:16px;height:16px;"> ${c.n} Switch</label>`;
+        if (it === 'Checkbox') html = `<label style="display:inline-flex;align-items:center;gap:8px;font-size:12px;cursor:pointer;"><input type="checkbox" checked style="accent-color:${c.h};width:15px;height:15px;"> Tanlash (${c.n})</label>`;
+        if (it === 'Textarea') html = `<textarea rows="2" placeholder="${c.n} izoh..." style="width:100%;padding:8px;border-radius:8px;border:1.5px solid ${c.h};background:transparent;color:var(--text);font-size:12px;"></textarea>`;
+        const css = `.input-ui { width:100%; padding:10px 14px; border-radius:8px; border:1.5px solid ${c.h}; outline:none; }`;
+        addItem(`${c.n} ${it}`, 'Formalar & Input', html, css);
+      });
+    });
+
+    // 6. Progress Bar (80 ta)
+    const progVals = [25, 45, 65, 85, 95, 70, 50];
+    colors.forEach((c) => {
+      progVals.forEach((val, idx) => {
+        if (items.filter(x => x.cat === 'Progress Bar').length >= 80) return;
+        const h = idx % 2 === 0 ? '10px' : '16px';
+        const html = `<div style="width:100%;background:var(--border);border-radius:999px;overflow:hidden;height:${h};"><div style="width:${val}%;height:100%;background:linear-gradient(90deg,${c.h},${c.h2});border-radius:999px;color:#fff;font-size:10px;display:flex;align-items:center;justify-content:center;font-weight:700;">${h === '16px' ? val + '%' : ''}</div></div>`;
+        const css = `.progress { width:100%; height:${h}; background:#e5e7eb; border-radius:999px; overflow:hidden; }\n.progress-bar { width:${val}%; height:100%; background:linear-gradient(90deg,${c.h},${c.h2}); }`;
+        addItem(`${c.n} Progress ${val}%`, 'Progress Bar', html, css);
+      });
+    });
+
+    // 7. Loader & Spinner (60 ta)
+    const loaderTypes = ['Aylana Spinner', 'Dual Ring', 'Dots Bounce', 'Bar Pulse', 'Thin Ring'];
+    colors.forEach((c) => {
+      loaderTypes.forEach((lt) => {
+        let html = `<div style="width:32px;height:32px;border:4px solid ${c.h}33;border-top-color:${c.h};border-radius:50%;animation:spin 0.8s linear infinite;"></div>`;
+        if (lt === 'Dots Bounce') {
+          html = `<div style="display:flex;gap:6px;">${[0, 0.15, 0.3].map(d => `<span style="width:10px;height:10px;border-radius:50%;background:${c.h};animation:bounceDot 1s ${d}s infinite;"></span>`).join('')}</div>`;
+        }
+        const css = `.loader { width:32px; height:32px; border:4px solid ${c.h}33; border-top-color:${c.h}; border-radius:50%; animation:spin 0.8s linear infinite; }\n@keyframes spin { to { transform: rotate(360deg); } }`;
+        addItem(`${c.n} ${lt}`, 'Loader & Spinner', html, css);
+      });
+    });
+
+    // 8. Navbar (40 ta)
+    const navTypes = ['Klassik', 'Dark', 'Glass', 'Gradient'];
+    colors.slice(0, 10).forEach((c) => {
+      navTypes.forEach((nt) => {
+        const bg = nt === 'Dark' ? '#111827' : nt === 'Gradient' ? `linear-gradient(90deg,${c.h},${c.h2})` : 'var(--surface)';
+        const fg = nt === 'Dark' || nt === 'Gradient' ? '#fff' : 'var(--text)';
+        const html = `<nav style="width:100%;padding:8px 12px;border-radius:10px;background:${bg};color:${fg};border:1px solid ${c.h}44;display:flex;justify-content:space-between;align-items:center;font-size:12px;"><strong>Logo</strong><div style="display:flex;gap:8px;opacity:0.9;"><span>Bosh</span><span>Haqida</span><span>Aloqa</span></div></nav>`;
+        const css = `.navbar-ui { padding:10px 16px; border-radius:10px; background:${bg}; color:${fg}; display:flex; justify-content:space-between; align-items:center; }`;
+        addItem(`${c.n} ${nt} Navbar`, 'Navbar', html, css);
+      });
+    });
+
+    // 9. Slayd & Carousel (24 ta)
+    colors.forEach((c) => {
+      ['Banner', 'Testimonial'].forEach((st) => {
+        const html = `<div style="width:100%;padding:14px;border-radius:10px;background:linear-gradient(135deg,${c.h},${c.h2});color:#fff;display:flex;justify-content:space-between;align-items:center;font-size:12px;"><span>‹</span><strong>${c.n} ${st} Slayd</strong><span>›</span></div>`;
+        const css = `.slide-ui { padding:20px; border-radius:12px; background:linear-gradient(135deg,${c.h},${c.h2}); color:#fff; display:flex; justify-content:space-between; align-items:center; }`;
+        const js = `// Slayd almashtirish uchun oddiy JS\nlet i = 0; const slides = document.querySelectorAll('.slide');`;
+        addItem(`${c.n} ${st} Slayd`, 'Slayd & Carousel', html, css, js);
+      });
+    });
+
+    // 10. Avatar (40 ta)
+    const avShapes = ['Doira', 'Kvadrat', 'Online', 'Gradient Border'];
+    colors.slice(0, 10).forEach((c) => {
+      avShapes.forEach((sh) => {
+        const rad = sh === 'Kvadrat' ? '10px' : '50%';
+        const html = `<div style="position:relative;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:${rad};background:${c.h};color:#fff;font-weight:800;font-size:15px;">FP${sh === 'Online' ? '<span style="position:absolute;right:0;bottom:0;width:11px;height:11px;border-radius:50%;background:#22c55e;border:2px solid #fff;"></span>' : ''}</div>`;
+        const css = `.avatar { width:44px; height:44px; border-radius:${rad}; background:${c.h}; color:#fff; display:grid; place-items:center; font-weight:800; }`;
+        addItem(`${c.n} ${sh} Avatar`, 'Avatar', html, css);
+      });
+    });
+
+    // 11. Navigatsiya (36 ta)
+    const navs = ['Breadcrumb', 'Pagination', 'Stepper'];
+    colors.forEach((c) => {
+      navs.forEach((nv) => {
+        let html = `<div style="font-size:12px;color:${c.h};font-weight:600;">Bosh / Katalog / ${c.n}</div>`;
+        if (nv === 'Pagination') html = `<div style="display:flex;gap:4px;"><span style="padding:4px 9px;border-radius:6px;border:1px solid ${c.h};color:${c.h};font-size:11px;">1</span><span style="padding:4px 9px;border-radius:6px;background:${c.h};color:#fff;font-size:11px;">2</span><span style="padding:4px 9px;border-radius:6px;border:1px solid ${c.h};color:${c.h};font-size:11px;">3</span></div>`;
+        if (nv === 'Stepper') html = `<div style="display:flex;align-items:center;gap:6px;font-size:11px;"><span style="width:20px;height:20px;border-radius:50%;background:${c.h};color:#fff;display:grid;place-items:center;">1</span><span style="width:24px;height:2px;background:${c.h};"></span><span style="width:20px;height:20px;border-radius:50%;border:2px solid ${c.h};color:${c.h};display:grid;place-items:center;">2</span></div>`;
+        const css = `.nav-comp { color:${c.h}; font-weight:600; font-size:13px; }`;
+        addItem(`${c.n} ${nv}`, 'Navigatsiya', html, css);
+      });
+    });
+
+    // 12. Interaktiv (20 ta)
+    const ints = ['Modal Trigger', 'Dropdown', 'Accordion', 'Tooltip', 'Copy Box'];
+    colors.slice(0, 4).forEach((c) => {
+      ints.forEach((it) => {
+        const html = `<button style="padding:8px 14px;border-radius:8px;border:1px solid ${c.h};background:${c.h}1a;color:${c.h};font-size:12px;font-weight:700;">${c.n} ${it} ▾</button>`;
+        const css = `.interactive-ui { padding:8px 14px; border-radius:8px; border:1px solid ${c.h}; background:${c.h}1a; color:${c.h}; font-weight:700; cursor:pointer; }`;
+        const js = `// Interaktiv hodisa\ndocument.querySelector('.interactive-ui').addEventListener('click', () => {\n  alert('${c.n} ${it} ishga tushdi!');\n});`;
+        addItem(`${c.n} ${it}`, 'Interaktiv', html, css, js);
+      });
+    });
+
+    // ===== STATE & RENDER =====
+    const categories = ['Barchasi', ...new Set(items.map(i => i.cat))];
+    let activeCat = 'Barchasi';
+    let searchTerm = '';
+    let visibleCount = 36;
+    let activeItem = null;
+    let activeTab = 'html';
+
+    const catsBar = document.getElementById('catsBar');
+    const grid = document.getElementById('grid');
+    const showingInfo = document.getElementById('showingInfo');
+    const totalBadge = document.getElementById('totalBadge');
+    const loadMoreBtn = document.getElementById('loadMoreBtn');
+    const showAllBtn = document.getElementById('showAllBtn');
+
+    totalBadge.textContent = `Jami: ${items.length} ta`;
+
+    function renderCats() {
+      catsBar.innerHTML = categories.map(cat =>
+        `<button class="cat-btn ${cat === activeCat ? 'active' : ''}" data-cat="${cat}">${cat}</button>`
+      ).join('');
+      catsBar.querySelectorAll('.cat-btn').forEach(btn => {
+        btn.onclick = () => {
+          activeCat = btn.dataset.cat;
+          visibleCount = 36;
+          renderCats();
+          renderGrid();
+        };
+      });
+    }
+
+    function getFiltered() {
+      const q = searchTerm.trim().toLowerCase();
+      return items.filter(i => {
+        const matchCat = activeCat === 'Barchasi' || i.cat === activeCat;
+        const matchQ = !q || i.title.toLowerCase().includes(q) || i.cat.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+    }
+
+    function renderGrid() {
+      const filtered = getFiltered();
+      const slice = filtered.slice(0, visibleCount);
+      showingInfo.textContent = `Ko‘rsatilmoqda: ${slice.length} / ${filtered.length} ta element`;
+      grid.innerHTML = slice.map(item => `
+        <div class="item-card" data-id="${item.id}">
+          <div class="preview-box">${item.html}</div>
+          <div class="item-body">
+            <div>
+              <div class="item-title">${item.title}</div>
+              <div class="item-cat">${item.cat}</div>
+            </div>
+            <button class="code-btn">Kod</button>
+          </div>
+        </div>
+      `).join('');
+
+      grid.querySelectorAll('.item-card').forEach(card => {
+        card.onclick = () => {
+          const found = items.find(x => x.id === Number(card.dataset.id));
+          if (found) openDrawer(found);
+        };
+      });
+
+      const hasMore = slice.length < filtered.length;
+      loadMoreBtn.style.display = hasMore ? 'inline-block' : 'none';
+      showAllBtn.style.display = hasMore ? 'inline-block' : 'none';
+    }
+
+    loadMoreBtn.onclick = () => { visibleCount += 36; renderGrid(); };
+    showAllBtn.onclick = () => { visibleCount = 9999; renderGrid(); };
+
+    const searchInput = document.getElementById('searchInput');
+    searchInput.addEventListener('input', (e) => {
+      searchTerm = e.target.value;
+      visibleCount = 36;
+      renderGrid();
+    });
+
+    // ===== DRAWER =====
+    const drawer = document.getElementById('drawer');
+    const backdrop = document.getElementById('backdrop');
+    const dTitle = document.getElementById('dTitle');
+    const dCat = document.getElementById('dCat');
+    const dPreview = document.getElementById('dPreview');
+    const codeArea = document.getElementById('codeArea');
+    const toast = document.getElementById('toast');
+
+    function getCodeText(item, tab) {
+      if (tab === 'html') return item.html;
+      if (tab === 'css') return item.css;
+      if (tab === 'js') return item.js;
+      return `<!DOCTYPE html>\n<html lang="uz">\n<head>\n  <meta charset="UTF-8" />\n  <title>${item.title}</title>\n  <style>\n${item.css}\n  </style>\n</head>\n<body style="display:grid;place-items:center;min-height:100vh;font-family:sans-serif;">\n  ${item.html}\n  <script>\n${item.js}\n  <\/script>\n</body>\n</html>`;
+    }
+
+    function openDrawer(item) {
+      activeItem = item;
+      activeTab = 'html';
+      dTitle.textContent = item.title;
+      dCat.textContent = item.cat;
+      dPreview.innerHTML = item.html;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === 'html'));
+      codeArea.textContent = getCodeText(item, 'html');
+      drawer.classList.add('open');
+      backdrop.classList.add('open');
+    }
+
+    function closeDrawer() {
+      drawer.classList.remove('open');
+      backdrop.classList.remove('open');
+    }
+
+    document.getElementById('closeDrawer').onclick = closeDrawer;
+    backdrop.onclick = closeDrawer;
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.onclick = () => {
+        activeTab = btn.dataset.tab;
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        if (activeItem) codeArea.textContent = getCodeText(activeItem, activeTab);
+      };
+    });
+
+    document.getElementById('copyCodeBtn').onclick = () => {
+      navigator.clipboard.writeText(codeArea.textContent).then(() => {
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 1800);
+      });
+    };
+
+    // Keyboard shortcuts
+    window.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        searchInput.focus();
+      }
+      if (e.key === 'Escape') closeDrawer();
+    });
+
+    renderCats();
+    renderGrid();
+  </script>
+</body>
+</html>
